@@ -65,7 +65,7 @@ export const profile = {
   headline:
     "I build and ship mobile and web apps with React Native, React and TypeScript, with backend experience in Java and Spring Boot.",
   location: "Bengaluru, India",
-  experience: "3+ Years Experience",
+  experience: "Nearly 4 Years Experience",
   shipped: "2 apps on Google Play",
   availability: "Open to opportunities, remote or on-site",
   cvUrl: "/Suraj_CV.pdf",
