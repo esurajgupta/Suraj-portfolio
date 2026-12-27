@@ -2,11 +2,61 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/src/assets/icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Suraj Dev</title>
+
+    <title>Suraj Kumar | Software Engineer - React Native & React</title>
+    <meta name="description" content="Suraj Kumar is a software engineer in Bengaluru who builds and ships mobile and web apps with React Native, React and TypeScript, plus Java and Spring Boot." />
+    <link rel="canonical" href="https://esuraj-dev.netlify.app/" />
+    <meta name="theme-color" content="#12142b" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Suraj Kumar" />
+    <meta property="og:url" content="https://esuraj-dev.netlify.app/" />
+    <meta property="og:title" content="Suraj Kumar | Software Engineer - React Native & React" />
+    <meta property="og:description" content="I build and ship mobile and web apps with React Native, React and TypeScript, with backend experience in Java and Spring Boot." />
+    <meta property="og:image" content="https://esuraj-dev.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Suraj Kumar, Software Engineer - React Native & React" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Suraj Kumar | Software Engineer - React Native & React" />
+    <meta name="twitter:description" content="I build and ship mobile and web apps with React Native, React and TypeScript, with backend experience in Java and Spring Boot." />
+    <meta name="twitter:image" content="https://esuraj-dev.netlify.app/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Suraj Kumar",
+        "jobTitle": "Software Engineer",
+        "url": "https://esuraj-dev.netlify.app/",
+        "image": "https://esuraj-dev.netlify.app/og-image.jpg",
+        "worksFor": { "@type": "Organization", "name": "Tecnotree Convergence Pvt Ltd" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Kongu Engineering College" },
+          { "@type": "CollegeOrUniversity", "name": "RLSY College, Bettiah" }
+        ],
+        "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+        "knowsAbout": ["React Native", "React", "TypeScript", "JavaScript", "Java", "Spring Boot"],
+        "sameAs": [
+          "https://github.com/esurajgupta",
+          "https://www.linkedin.com/in/esurajkumarmca/"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <!-- Netlify reads this copy at deploy time to register the form in ContactForm.tsx. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
