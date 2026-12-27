@@ -1,0 +1,327 @@
+/**
+ * All site content lives here. Edit this file to update the page.
+ *
+ * `todos` list facts that are still missing. They show on the page in
+ * `npm run dev` only and are stripped from the production build.
+ *
+ * The title, description and JSON-LD for search engines are in index.html;
+ * keep them in step when you change your title or employer.
+ */
+
+export interface Link {
+  label: string;
+  href: string;
+}
+
+export interface Job {
+  title: string;
+  company: string;
+  location: string;
+  start: string;
+  end: string;
+  summary?: string;
+  achievements: string[];
+  todos: string[];
+}
+
+export interface CaseStudy {
+  problem?: string;
+  contribution: string[];
+  architecture: string[];
+  challenge?: string;
+  result?: string;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  summary: string;
+  role: string;
+  bullets: [string, string, string];
+  tech: string[];
+  /** Import the image at the top of this file, then set it here. Portrait, about 9:19. */
+  screenshot?: { src: string; alt: string };
+  playStoreUrl?: string;
+  githubUrl?: string;
+  caseStudy: CaseStudy;
+  todos: string[];
+}
+
+export interface SkillGroup {
+  name: string;
+  skills: { name: string; core?: boolean }[];
+}
+
+export interface Degree {
+  title: string;
+  school: string;
+  years: string;
+  grade: string;
+}
+
+export const profile = {
+  name: "Suraj Kumar",
+  title: "Software Engineer - React Native & React",
+  headline:
+    "I build and ship mobile and web apps with React Native, React and TypeScript, with backend experience in Java and Spring Boot.",
+  location: "Bengaluru, India",
+  experience: "3+ Years Experience",
+  shipped: "2 apps on Google Play",
+  availability: "Open to opportunities, remote or on-site",
+  cvUrl: "/Suraj_CV.pdf",
+  email: "esurajkumarmca@gmail.com",
+  phone: { label: "+91 85818 82242", href: "tel:+918581882242" },
+  github: "https://github.com/esurajgupta",
+  linkedin: "https://www.linkedin.com/in/esurajkumarmca/",
+};
+
+export const navLinks: Link[] = [
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
+];
+
+export const jobs: Job[] = [
+  {
+    title: "Senior Software Engineer",
+    company: "Tecnotree Convergence Pvt Ltd",
+    location: "Bengaluru",
+    start: "Oct 2025",
+    end: "Present",
+    summary:
+      "Telecom products for B2B and B2C customers, working across mobile and backend with Java and Spring Boot.",
+    achievements: [],
+    todos: import.meta.env.DEV ? ["Add 2-3 achievements at Tecnotree."] : [],
+  },
+  {
+    title: "Software Developer",
+    company: "ImpulseIdea Global Pvt Ltd",
+    location: "Bengaluru",
+    start: "Jul 2024",
+    end: "Oct 2025",
+    achievements: [],
+    todos: import.meta.env.DEV ? ["Add 2-3 achievements at ImpulseIdea."] : [],
+  },
+  {
+    title: "Software Engineer",
+    company: "TekAfforde Solutions Pvt Ltd",
+    location: "Bengaluru",
+    start: "Feb 2023",
+    end: "Jun 2024",
+    achievements: [],
+    todos: import.meta.env.DEV ? ["Add 2-3 achievements at TekAfforde."] : [],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    id: "fan4ever",
+    name: "Fan4ever",
+    summary:
+      "A social sports app where badminton fans follow tournaments and book courts.",
+    role: "React Native development",
+    bullets: [
+      "Live match scores in real time over MQTT",
+      "Court reservation based on the user's location",
+      "Razorpay payments for bookings and registrations",
+    ],
+    tech: [
+      "React Native",
+      "Firebase",
+      "MQTT",
+      "Razorpay",
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "Elasticsearch",
+    ],
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.fan4ever&hl=en_IN",
+    caseStudy: {
+      problem:
+        "Badminton fans needed one place to follow tournaments, keep up with live matches and reserve a court nearby.",
+      contribution: [
+        "Built the React Native app, including tournament and match updates",
+        "Added court reservation based on the user's location, with map integration",
+        "Used MQTT to deliver live score updates",
+        "Integrated Razorpay for booking and registration payments",
+        "Set up push notifications",
+      ],
+      architecture: [
+        "React Native mobile app",
+        "MQTT for live scores",
+        "Firebase",
+        "Java and Spring Boot services with Kafka and Elasticsearch",
+        "Razorpay for payments",
+      ],
+      result: "Published on Google Play.",
+    },
+    todos: import.meta.env.DEV
+      ? [
+          "Add a screenshot.",
+          "Confirm your role, the team size and which backend parts you built.",
+          "Challenge: describe one hard problem and how you solved it.",
+          "Result: add real numbers if you have them (installs, rating, bookings).",
+        ]
+      : [],
+  },
+  {
+    id: "irukkaa",
+    name: "Irukkaa",
+    summary:
+      "A job platform where blue-collar workers and employers find each other.",
+    role: "React Native development",
+    bullets: [
+      "Separate registration for workers and resource owners",
+      "Real-time job alerts matched to interests",
+      "Firebase login and push notifications",
+    ],
+    tech: [
+      "React Native",
+      "Firebase",
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "Elasticsearch",
+    ],
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.oodatek.irukkaa&hl=en_IN",
+    caseStudy: {
+      problem:
+        "Blue-collar workers and the people hiring them needed a simple way to find and post jobs across agriculture, construction and manufacturing.",
+      contribution: [
+        "Built the React Native app for finding and posting jobs",
+        "Implemented role-based registration for workers and resource owners",
+        "Added real-time job alerts",
+        "Built local product promotion and community features",
+        "Integrated Firebase for secure login and push notifications",
+      ],
+      architecture: [
+        "React Native mobile app",
+        "Firebase for login and push notifications",
+        "Java and Spring Boot services with Kafka and Elasticsearch",
+      ],
+      result: "Published on Google Play.",
+    },
+    todos: import.meta.env.DEV
+      ? [
+          "Add a screenshot.",
+          "Confirm your role, the team size and which backend parts you built.",
+          "Challenge: describe one hard problem and how you solved it.",
+          "Result: add real numbers if you have them (installs, rating, jobs posted).",
+        ]
+      : [],
+  },
+  {
+    id: "club-admin",
+    name: "Club-admin",
+    summary: "A badminton court booking app with built-in revenue reports.",
+    role: "React Native development",
+    bullets: [
+      "Court booking and cancellation",
+      "Daily, weekly and monthly revenue reports",
+      "Email login and push notifications",
+    ],
+    tech: [
+      "React Native",
+      "TanStack",
+      "Firebase",
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "Elasticsearch",
+    ],
+    caseStudy: {
+      problem:
+        "Badminton clubs needed to manage court bookings and see how much revenue they bring in.",
+      contribution: [
+        "Implemented email-based login and logout",
+        "Built court booking, cancellation and push notifications",
+        "Integrated revenue tracking with daily, weekly and monthly reports",
+      ],
+      architecture: [
+        "React Native mobile app with TanStack",
+        "Firebase",
+        "Java and Spring Boot services with Kafka and Elasticsearch",
+      ],
+    },
+    todos: import.meta.env.DEV
+      ? [
+          "Add a screenshot.",
+          "Add a store or demo link if the app is public.",
+          "Confirm your role, the team size and which backend parts you built.",
+          "Challenge: describe one hard problem and how you solved it.",
+          "Result: say whether it is live and who uses it.",
+        ]
+      : [],
+  },
+];
+
+export const skillGroups: SkillGroup[] = [
+  {
+    name: "Mobile",
+    skills: [{ name: "React Native", core: true }, { name: "Flutter" }],
+  },
+  {
+    name: "Frontend",
+    skills: [
+      { name: "React", core: true },
+      { name: "TypeScript", core: true },
+      { name: "JavaScript", core: true },
+      { name: "Vue.js" },
+      { name: "Redux" },
+      { name: "HTML5" },
+      { name: "CSS3" },
+      { name: "Tailwind CSS" },
+      { name: "Sass" },
+    ],
+  },
+  {
+    name: "Backend",
+    skills: [
+      { name: "Java" },
+      { name: "Spring Boot" },
+      { name: "Node.js" },
+      { name: "Strapi" },
+      { name: "REST APIs" },
+      { name: "Microservices" },
+    ],
+  },
+  {
+    name: "Database & Cloud",
+    skills: [{ name: "PostgreSQL" }, { name: "MySQL" }, { name: "Firebase" }],
+  },
+  {
+    name: "Tools",
+    skills: [
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "GitLab" },
+      { name: "Bitbucket" },
+      { name: "Jira" },
+      { name: "Postman" },
+      { name: "Figma" },
+      { name: "Webpack" },
+      { name: "Jest" },
+      { name: "VS Code" },
+      { name: "Google Play Console" },
+    ],
+  },
+];
+
+export const education: Degree[] = [
+  {
+    title: "Master of Computer Applications",
+    school: "Kongu Engineering College",
+    years: "2021 - 2023",
+    grade: "GPA 7.8/10",
+  },
+  {
+    title: "Bachelor of Computer Applications",
+    school: "RLSY College, Bettiah",
+    years: "2017 - 2020",
+    grade: "GPA 7/10",
+  },
+];
