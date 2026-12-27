@@ -90,10 +90,12 @@ export const jobs: Job[] = [
     location: "Bengaluru",
     start: "Oct 2025",
     end: "Present",
-    summary:
-      "Telecom products for B2B and B2C customers, working across mobile and backend with Java and Spring Boot.",
-    achievements: [],
-    todos: import.meta.env.DEV ? ["Add 2-3 achievements at Tecnotree."] : [],
+    achievements: [
+      "Develop B2B and B2C telecom products, including a selfcare app, with React Native, Java and Spring Boot",
+      "Integrated an AI chatbot into a React web application as an in-app chat assistant",
+      "Building MCP servers for trouble-ticket and party interaction APIs, so AI assistants can report status",
+    ],
+    todos: [],
   },
   {
     title: "Software Developer",
@@ -101,8 +103,11 @@ export const jobs: Job[] = [
     location: "Bengaluru",
     start: "Jul 2024",
     end: "Oct 2025",
-    achievements: [],
-    todos: import.meta.env.DEV ? ["Add 2-3 achievements at ImpulseIdea."] : [],
+    achievements: [
+      "Built Fan4ever, a badminton app with live scores over MQTT and Razorpay booking payments",
+      "Developed Irukkaa, a blue-collar jobs app with role-based registration and real-time job alerts",
+    ],
+    todos: [],
   },
   {
     title: "Software Engineer",
@@ -110,8 +115,11 @@ export const jobs: Job[] = [
     location: "Bengaluru",
     start: "Feb 2023",
     end: "Jun 2024",
-    achievements: [],
-    todos: import.meta.env.DEV ? ["Add 2-3 achievements at TekAfforde."] : [],
+    achievements: [
+      "Built Katara, a tourism app, and migrated its authentication and data to Firebase",
+      "Developed Club-admin, a court booking app with push notifications and revenue reports",
+    ],
+    todos: [],
   },
 ];
 
@@ -257,12 +265,86 @@ export const projects: Project[] = [
         ]
       : [],
   },
+  {
+    id: "katara",
+    name: "Katara",
+    summary:
+      "A tourism app for exploring Katara cultural village and its events.",
+    role: "Flutter development",
+    bullets: [
+      "Museums, monuments, places to visit and events",
+      "Simpler event registration",
+      "Login and data migrated to Firebase",
+    ],
+    tech: ["Flutter", "Strapi", "Firebase"],
+    caseStudy: {
+      contribution: [
+        "Built the mobile app, covering museums, monuments, places to visit and events",
+        "Streamlined the event registration process",
+        "Migrated authentication and data management to Firebase",
+      ],
+      architecture: [
+        "Flutter mobile app",
+        "Strapi for content management",
+        "Firebase for authentication and data",
+      ],
+      result:
+        "Event participation rose 25%, and user retention rose 15% within three months of launch.",
+    },
+    todos: import.meta.env.DEV
+      ? [
+          "Add a screenshot.",
+          "Add a store or demo link if the app is public.",
+          "Problem: say what visitors or the client needed.",
+          "Challenge: describe one hard problem and how you solved it.",
+        ]
+      : [],
+  },
+  {
+    id: "digital-selfcare",
+    name: "Digital Selfcare",
+    summary:
+      "A telecom app for registering a SIM, recharging and adding services.",
+    role: "React Native development",
+    bullets: [
+      "SIM registration and management",
+      "Real-time mobile recharges",
+      "Add-on services",
+    ],
+    tech: ["React Native", "REST APIs"],
+    caseStudy: {
+      contribution: [
+        "Developed the cross-platform app for SIM registration, mobile recharges and add-on services",
+        "Built the user interface in React Native",
+        "Integrated secure REST APIs for real-time recharges and SIM management",
+      ],
+      architecture: [
+        "React Native mobile app",
+        "REST APIs for recharges and SIM management",
+      ],
+    },
+    todos: import.meta.env.DEV
+      ? [
+          "Add a screenshot.",
+          "Add a store or demo link if the app is public.",
+          "Problem: say what customers or the operator needed.",
+          "Challenge: describe one hard problem and how you solved it.",
+          "Result: say whether it is live and who uses it.",
+        ]
+      : [],
+  },
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
     name: "Mobile",
-    skills: [{ name: "React Native", core: true }, { name: "Flutter" }],
+    skills: [
+      { name: "React Native", core: true },
+      { name: "Flutter" },
+      { name: "Expo" },
+      { name: "Android Studio" },
+      { name: "Xcode" },
+    ],
   },
   {
     name: "Frontend",
@@ -271,7 +353,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "TypeScript", core: true },
       { name: "JavaScript", core: true },
       { name: "Vue.js" },
-      { name: "Redux" },
+      { name: "Redux Toolkit" },
+      { name: "Context API" },
       { name: "HTML5" },
       { name: "CSS3" },
       { name: "Tailwind CSS" },
@@ -286,12 +369,28 @@ export const skillGroups: SkillGroup[] = [
       { name: "Node.js" },
       { name: "Strapi" },
       { name: "REST APIs" },
+      { name: "GraphQL" },
+      { name: "MQTT" },
       { name: "Microservices" },
     ],
   },
   {
+    name: "AI Integration",
+    skills: [
+      { name: "MCP servers" },
+      { name: "AI chatbots" },
+      { name: "Generative AI" },
+      { name: "RAG" },
+    ],
+  },
+  {
     name: "Database & Cloud",
-    skills: [{ name: "PostgreSQL" }, { name: "MySQL" }, { name: "Firebase" }],
+    skills: [
+      { name: "PostgreSQL" },
+      { name: "MySQL" },
+      { name: "Firebase" },
+      { name: "AWS (S3, EC2)" },
+    ],
   },
   {
     name: "Tools",
@@ -307,6 +406,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Jest" },
       { name: "VS Code" },
       { name: "Google Play Console" },
+      { name: "App Store deployment" },
     ],
   },
 ];

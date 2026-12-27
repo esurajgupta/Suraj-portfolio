@@ -1,0 +1,51 @@
+# Suraj Kumar's portfolio
+
+One-page portfolio site: React 19, TypeScript, Vite, Tailwind CSS 4. There is no backend.
+Live at https://esuraj-dev.netlify.app/ (Netlify).
+
+When the user wants to update the site, or asks what is out of date, use the `portfolio-update` skill.
+
+## Commands
+
+- `npm run dev`: local server. Also shows TODO notes for missing content.
+- `npm run lint` and `npm run build`: both must pass before a change is done. There are no tests.
+
+## Where things are
+
+- `src/data/portfolio.ts`: all page content (profile, jobs, projects, skills, education, nav links). Most updates only touch this file.
+- `index.html`: title, description, Open Graph and Twitter tags, JSON-LD, and the hidden Netlify form.
+- `src/components/`: one component per section. `src/App.tsx` sets the order.
+- `src/index.css`: colours (`@theme`) and shared utilities (`btn`, `field`, `shell`, `text-link`).
+- `public/`: CV, link-preview image, icons, font, sitemap.
+
+## Facts stored in more than one place
+
+Nothing keeps these in sync. When one changes, check the others.
+
+| Fact | Places |
+| --- | --- |
+| Job title | `profile.title`; `index.html` title, `og:title`, `og:image:alt`, `twitter:title`, JSON-LD `jobTitle`; text inside `public/og-image.jpg`; CV |
+| Headline | `profile.headline`; `index.html` description, `og:description`, `twitter:description` |
+| Employer | `jobs`; JSON-LD `worksFor`; CV |
+| Years of experience | `profile.experience`; CV |
+| Number of published apps | `profile.shipped`; projects with a `playStoreUrl` |
+| Main skills | `skillGroups`; JSON-LD `knowsAbout`; CV |
+| Education | `education`; JSON-LD `alumniOf`; CV |
+| Email, phone, GitHub, LinkedIn | `profile` (phone has both `label` and `href`); JSON-LD `sameAs`; CV |
+| City | `profile.location`; JSON-LD `address`; `index.html` description |
+| Photo | `src/assets/suraj-240.webp`, `-480`, `-720`; `public/og-image.jpg` |
+| Site URL | `index.html` canonical, `og:url`, image URLs, JSON-LD; `public/robots.txt`; `public/sitemap.xml` |
+| Contact form fields | `src/components/ContactForm.tsx`; hidden form in `index.html` |
+
+## Rules
+
+- Never invent achievements, numbers, dates or roles. If a fact is missing, ask the user or leave a `todos` entry.
+- Keep `todos` behind `import.meta.env.DEV` so they stay out of production. Delete a todo once its fact is added.
+- The current job has `end: "Present"`, which highlights it in the timeline. Jobs are listed newest first.
+- `Experience.tsx` uses `job.company` as the React key. Two jobs at one company, such as a promotion, need a different key.
+- Each project has exactly three `bullets`. Its `id` is part of a shareable link (`#case-study-<id>`), so don't rename it.
+- Use the colour tokens in `src/index.css`, not hard-coded colours. Keep labels, focus styles and alt text accessible.
+
+## Contact form
+
+Netlify Forms receives the messages. Form detection is turned on in Netlify, and forms are registered at deploy time, so field changes need a redeploy. On localhost, submitting always fails with a 404. That is expected.
