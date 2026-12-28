@@ -14,6 +14,8 @@
 
   /* Light theme. The dark theme below overrides these same names. */
   --color-ground: #f3f5ff;
+  /* Bottom of the night sky (NightSky.tsx), which starts at `ground`. Dark only. */
+  --color-sky: #f3f5ff;
   --color-surface: #ffffff;
   --color-raised: #e0e5ff;
   --color-line: #ccd3f5;
@@ -35,9 +37,10 @@
   /* `data-theme` is set in index.html before the first paint. */
   [data-theme="dark"] {
     --color-ground: #0d1030;
+    --color-sky: #253460;
     --color-surface: #161a45;
     --color-raised: #222861;
-    --color-line: #2e3575;
+    --color-line: #454f9c;
     --color-control: #7580c9;
     --color-ink: #f1f3ff;
     --color-muted: #b2bae6;
