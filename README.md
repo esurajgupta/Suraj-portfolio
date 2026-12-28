@@ -1,69 +1,70 @@
-# React + TypeScript + Vite
+<img src="docs/banner.svg" alt="Suraj's portfolio, built with React, TypeScript and Vite" width="100%"/>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<h1 align="center">Suraj Kumar's Portfolio</h1>
+<h3 align="center">A one-page portfolio site with an AI assistant that answers questions about my work</h3>
 
-Currently, two official plugins are available:
+<p align="center">
+  <a href="https://esuraj-dev.netlify.app/"><img src="https://img.shields.io/badge/Live_site-000000?style=for-the-badge&logo=netlify&logoColor=white" alt="Live site"/></a>
+  <a href="https://www.linkedin.com/in/esurajkumarmca/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Features
 
-## Expanding the ESLint configuration
+<img align="right" src="docs/chat.svg" alt="The chat widget calls a Netlify Function, which calls the AI gateway" width="45%"/>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- 💬 **AI chat assistant** that streams its answers
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- 📱 **Project case studies**, each with its own shareable link
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- 🌗 **Light and dark themes** with a toggle
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- 📬 **Contact form** handled by Netlify Forms
+
+- 📝 **One content file** for the page and the assistant
+
+<br clear="both"/>
+
+### Built with
+
+<p align="left">
+  <a href="https://react.dev"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" title="React" width="40" height="40"/></a>
+  <a href="https://www.typescriptlang.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="40" height="40"/></a>
+  <a href="https://vite.dev"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg" alt="Vite" title="Vite" width="40" height="40"/></a>
+  <a href="https://tailwindcss.com"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" title="Tailwind CSS" width="40" height="40"/></a>
+  <a href="https://www.netlify.com"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/netlify/netlify-original.svg" alt="Netlify" title="Netlify" width="40" height="40"/></a>
+  <a href="https://eslint.org"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/eslint/eslint-original.svg" alt="ESLint" title="ESLint" width="40" height="40"/></a>
+</p>
+
+### Run it locally
+
+```bash
+git clone https://github.com/esurajgupta/Suraj-portfolio.git
+cd Suraj-portfolio
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The chat assistant and contact form only work on Netlify. On localhost they show an error, so test them on a deploy preview.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the local server and shows notes for missing content |
+| `npm run build` | Type-checks and builds the site into `dist/` |
+| `npm run lint` | Runs ESLint |
+| `npm run preview` | Serves the production build locally |
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Project structure
+
+| Path | What's there |
+|---|---|
+| `src/data/portfolio.ts` | Page content: profile, jobs, projects, skills and education |
+| `src/components/` | Page sections and the chat widget |
+| `src/hooks/` | Theme switching and chat streaming |
+| `src/index.css` | Colours for both themes and shared styles |
+| `netlify/functions/chat.mts` | Chat assistant: prompt, model and limits |
+| `index.html` | Search and link-preview tags |
+| `public/` | CV, icons, fonts and link-preview image |
+
+### Updating the content
+
+Most changes only need `src/data/portfolio.ts`. The assistant reads the same file, so it picks up the changes on the next deploy. The job title, headline and employer also appear in `index.html`, so update both.
