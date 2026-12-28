@@ -80,11 +80,11 @@ const ChatPanel = ({ chatState, onClose }: ChatPanelProps) => {
       aria-labelledby="chat-title"
       tabIndex={-1}
       onKeyDown={(event) => event.key === "Escape" && onClose()}
-      className="chat-panel fixed right-3 bottom-3 z-30 flex h-144 max-h-[calc(100dvh-5.5rem)] w-[calc(100%-1.5rem)] max-w-104 flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl outline-none sm:right-5 sm:bottom-5"
+      className="chat-panel fixed right-3 bottom-3 z-30 flex h-144 max-h-[calc(100dvh-5.5rem)] w-[calc(100%-1.5rem)] max-w-104 flex-col panel overflow-hidden shadow-2xl outline-none sm:right-5 sm:bottom-5"
     >
       <div className="flex items-start justify-between gap-4 border-b border-line py-3 pr-2 pl-5">
         <div>
-          <h2 id="chat-title" className="wide text-xl font-bold">
+          <h2 id="chat-title" className="text-xl font-bold">
             {chat.title}
           </h2>
           <p className="text-base leading-snug text-muted">{chat.note}</p>

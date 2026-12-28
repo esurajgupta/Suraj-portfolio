@@ -33,7 +33,7 @@ Only read in this step. Don't edit until the user picks what to update.
    - **New job:** title, company, city, start month, end month of the previous job, 2-3 achievements.
    - **New project:** name, one-line summary, role, three bullets, tech, links, screenshot, and the case study (problem, contribution, architecture, challenge, result).
    - **New CV:** the PDF file. Save it as `public/Suraj_CV.pdf` so the link keeps working, then compare it with the site.
-   - **New photo:** the image file. Make the 240, 480 and 720 px wide WebP versions, and check that the shape still matches `width` and `height` in `Hero.tsx`.
+   - **New photo:** the image file. Make the 480, 800 and 1400 px wide WebP versions, and check that the shape still matches `width` and `height` in `Hero.tsx`.
 2. Edit `src/data/portfolio.ts` first, then every other place listed for that fact in `CLAUDE.md`.
 3. Search for the old value with `grep -rn "<old value>" src index.html public --include='*.ts' --include='*.tsx' --include='*.html' --include='*.xml' --include='*.txt'` to catch anything missed.
 4. Run `npm run lint` and `npm run build`. For layout changes, also check the page at phone and desktop widths.

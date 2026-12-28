@@ -4,12 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Suraj Kumar | Software Engineer - React Native & React</title>
-    <meta name="description" content="Suraj Kumar is a software engineer in Bengaluru who builds and ships mobile and web apps with React Native, React and TypeScript, plus Java and Spring Boot." />
+    <title>Suraj Kumar | Full Stack & Mobile Developer</title>
+    <meta name="description" content="Suraj Kumar is a full stack and mobile developer in Bengaluru who builds apps with React Native, React, TypeScript, Java and Spring Boot." />
     <link rel="canonical" href="https://esuraj-dev.netlify.app/" />
-    <!-- Match --color-ground in src/index.css. useTheme.ts updates them when the visitor picks a theme. -->
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1030" />
+    <!-- Matches the dark --color-ground in src/index.css. useTheme.ts updates it for the light theme. -->
+    <meta name="theme-color" content="#020302" />
     <script>
       // Sets the theme before the first paint, so the page never flashes the wrong one.
       (() => {
@@ -17,30 +16,28 @@
         try {
           theme = localStorage.getItem("theme");
         } catch {
-          // Storage is blocked: use the system setting.
+          // Storage is blocked: use the dark theme.
         }
-        if (theme !== "light" && theme !== "dark")
-          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
       })();
     </script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Suraj Kumar" />
     <meta property="og:url" content="https://esuraj-dev.netlify.app/" />
-    <meta property="og:title" content="Suraj Kumar | Software Engineer - React Native & React" />
-    <meta property="og:description" content="I build and ship mobile and web apps with React Native, React and TypeScript, with backend experience in Java and Spring Boot." />
+    <meta property="og:title" content="Suraj Kumar | Full Stack & Mobile Developer" />
+    <meta property="og:description" content="I build mobile and web apps, from React Native and React front ends to Java and Spring Boot back ends." />
     <meta property="og:image" content="https://esuraj-dev.netlify.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Suraj Kumar, Software Engineer - React Native & React" />
+    <meta property="og:image:alt" content="Suraj Kumar, Full Stack & Mobile Developer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Suraj Kumar | Software Engineer - React Native & React" />
-    <meta name="twitter:description" content="I build and ship mobile and web apps with React Native, React and TypeScript, with backend experience in Java and Spring Boot." />
+    <meta name="twitter:title" content="Suraj Kumar | Full Stack & Mobile Developer" />
+    <meta name="twitter:description" content="I build mobile and web apps, from React Native and React front ends to Java and Spring Boot back ends." />
     <meta name="twitter:image" content="https://esuraj-dev.netlify.app/og-image.jpg" />
 
     <script type="application/ld+json">
@@ -48,7 +45,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Suraj Kumar",
-        "jobTitle": "Software Engineer",
+        "jobTitle": "Full Stack & Mobile Developer",
         "url": "https://esuraj-dev.netlify.app/",
         "image": "https://esuraj-dev.netlify.app/og-image.jpg",
         "worksFor": { "@type": "Organization", "name": "Tecnotree Convergence Pvt Ltd" },

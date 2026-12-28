@@ -43,9 +43,10 @@ export interface Project {
   role: string;
   bullets: [string, string, string];
   tech: string[];
-  /** Put the image in public/ and set `src` to its path, such as "/fan4ever.webp". Portrait, about 9:19. */
+  /** Put the image in public/ and set `src` to its path, such as "/fan4ever.webp". Portrait, about 9:19. Projects with one come first. */
   screenshot?: { src: string; alt: string };
   playStoreUrl?: string;
+  websiteUrl?: string;
   githubUrl?: string;
   caseStudy: CaseStudy;
   todos: string[];
@@ -65,12 +66,12 @@ export interface Degree {
 
 export const profile = {
   name: "Suraj Kumar",
-  title: "Software Engineer - React Native & React",
+  title: "Full Stack & Mobile Developer",
   headline:
-    "I build and ship mobile and web apps with React Native, React and TypeScript, with backend experience in Java and Spring Boot.",
+    "I build mobile and web apps, from React Native and React front ends to Java and Spring Boot back ends.",
   location: "Bengaluru, India",
-  experience: "Nearly 4 Years Experience",
-  shipped: "2 apps on Google Play",
+  experience: "4+ Years Experience",
+  shipped: "20+ apps on Google Play",
   availability: "Open to opportunities, remote or on-site",
   cvUrl: "/Suraj_CV.pdf",
   email: "esurajkumarmca@gmail.com",
@@ -79,12 +80,13 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/esurajkumarmca/",
 };
 
+/** The header also has a "Get in touch" button that links to #contact. */
 export const navLinks: Link[] = [
+  { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export const chat = {
@@ -100,7 +102,7 @@ export const chat = {
 
 export const jobs: Job[] = [
   {
-    title: "Senior Software Engineer",
+    title: "Senior Software Developer",
     company: "Tecnotree Convergence Pvt Ltd",
     location: "Bengaluru",
     start: "Oct 2025",
@@ -160,8 +162,13 @@ export const projects: Project[] = [
       "Kafka",
       "Elasticsearch",
     ],
+    screenshot: {
+      src: "/fan4ever.webp",
+      alt: "Fan4ever home screen with an upcoming badminton tournament",
+    },
     playStoreUrl:
       "https://play.google.com/store/apps/details?id=com.fan4ever&hl=en_IN",
+    websiteUrl: "https://www.fan4ever.com/",
     caseStudy: {
       problem:
         "Badminton fans needed one place to follow tournaments, keep up with live matches and reserve a court nearby.",
@@ -179,16 +186,12 @@ export const projects: Project[] = [
         "Java and Spring Boot services with Kafka and Elasticsearch",
         "Razorpay for payments",
       ],
-      result: "Published on Google Play.",
+      challenge:
+        "Live scores change point by point, and many fans follow the same match. MQTT pushes each update to the app as it happens, so the app doesn't have to keep asking the server.",
+      result:
+        "Daily active users rose 15% during tournaments. Published on Google Play, with 10K+ downloads and a 4.7 rating (December 2026).",
     },
-    todos: import.meta.env?.DEV
-      ? [
-          "Add a screenshot.",
-          "Confirm your role, the team size and which backend parts you built.",
-          "Challenge: describe one hard problem and how you solved it.",
-          "Result: add real numbers if you have them (installs, rating, bookings).",
-        ]
-      : [],
+    todos: [],
   },
   {
     id: "irukkaa",
@@ -209,8 +212,13 @@ export const projects: Project[] = [
       "Kafka",
       "Elasticsearch",
     ],
+    screenshot: {
+      src: "/irukkaa.webp",
+      alt: "Irukkaa screen confirming that a job was posted",
+    },
     playStoreUrl:
       "https://play.google.com/store/apps/details?id=com.oodatek.irukkaa&hl=en_IN",
+    websiteUrl: "https://www.irukkaa.com/",
     caseStudy: {
       problem:
         "Blue-collar workers and the people hiring them needed a simple way to find and post jobs across agriculture, construction and manufacturing.",
@@ -226,16 +234,49 @@ export const projects: Project[] = [
         "Firebase for login and push notifications",
         "Java and Spring Boot services with Kafka and Elasticsearch",
       ],
-      result: "Published on Google Play.",
+      challenge:
+        "One app had to serve two kinds of user: workers looking for jobs and the people hiring them. Role-based registration gives each their own sign-up, and job alerts are matched to the user's interests.",
+      result:
+        "Published on Google Play, with 10K+ downloads and a 4.0 rating (December 2026).",
     },
-    todos: import.meta.env?.DEV
-      ? [
-          "Add a screenshot.",
-          "Confirm your role, the team size and which backend parts you built.",
-          "Challenge: describe one hard problem and how you solved it.",
-          "Result: add real numbers if you have them (installs, rating, jobs posted).",
-        ]
-      : [],
+    todos: [],
+  },
+  {
+    id: "katara",
+    name: "Katara",
+    summary:
+      "A tourism app for exploring Katara cultural village and its events.",
+    role: "Flutter development",
+    bullets: [
+      "Museums, monuments, places to visit and events",
+      "Simpler event registration",
+      "Login and data migrated to Firebase",
+    ],
+    tech: ["Flutter", "Strapi", "Firebase"],
+    screenshot: {
+      src: "/katara.webp",
+      alt: "Katara website on a phone, showing upcoming exhibitions",
+    },
+    websiteUrl: "https://katara.net/en/",
+    caseStudy: {
+      problem:
+        "Visitors to Katara, the cultural village in Doha, Qatar, needed one place to explore its venues and events and to register.",
+      contribution: [
+        "Built the mobile app, covering museums, monuments, places to visit and events",
+        "Streamlined the event registration process",
+        "Migrated authentication and data management to Firebase",
+      ],
+      architecture: [
+        "Flutter mobile app",
+        "Strapi for content management",
+        "Firebase for authentication and data",
+      ],
+      challenge:
+        "Login and data had to move to Firebase while content stayed in Strapi, so the app works with two back ends.",
+      result:
+        "Event participation rose 25%, and user retention rose 15% within three months of launch.",
+    },
+    todos: [],
   },
   {
     id: "club-admin",
@@ -269,51 +310,10 @@ export const projects: Project[] = [
         "Firebase",
         "Java and Spring Boot services with Kafka and Elasticsearch",
       ],
+      challenge:
+        "Clubs look at the same bookings in two ways: court by court during the day, and as revenue over time. The app covers both, with booking and cancellation alongside daily, weekly and monthly reports.",
     },
-    todos: import.meta.env?.DEV
-      ? [
-          "Add a screenshot.",
-          "Add a store or demo link if the app is public.",
-          "Confirm your role, the team size and which backend parts you built.",
-          "Challenge: describe one hard problem and how you solved it.",
-          "Result: say whether it is live and who uses it.",
-        ]
-      : [],
-  },
-  {
-    id: "katara",
-    name: "Katara",
-    summary:
-      "A tourism app for exploring Katara cultural village and its events.",
-    role: "Flutter development",
-    bullets: [
-      "Museums, monuments, places to visit and events",
-      "Simpler event registration",
-      "Login and data migrated to Firebase",
-    ],
-    tech: ["Flutter", "Strapi", "Firebase"],
-    caseStudy: {
-      contribution: [
-        "Built the mobile app, covering museums, monuments, places to visit and events",
-        "Streamlined the event registration process",
-        "Migrated authentication and data management to Firebase",
-      ],
-      architecture: [
-        "Flutter mobile app",
-        "Strapi for content management",
-        "Firebase for authentication and data",
-      ],
-      result:
-        "Event participation rose 25%, and user retention rose 15% within three months of launch.",
-    },
-    todos: import.meta.env?.DEV
-      ? [
-          "Add a screenshot.",
-          "Add a store or demo link if the app is public.",
-          "Problem: say what visitors or the client needed.",
-          "Challenge: describe one hard problem and how you solved it.",
-        ]
-      : [],
+    todos: [],
   },
   {
     id: "digital-selfcare",
@@ -328,6 +328,8 @@ export const projects: Project[] = [
     ],
     tech: ["React Native", "REST APIs"],
     caseStudy: {
+      problem:
+        "Telecom customers needed to register a SIM, recharge and add services from their phone.",
       contribution: [
         "Developed the cross-platform app for SIM registration, mobile recharges and add-on services",
         "Built the user interface in React Native",
@@ -337,18 +339,48 @@ export const projects: Project[] = [
         "React Native mobile app",
         "REST APIs for recharges and SIM management",
       ],
+      challenge:
+        "Recharges and SIM details are sensitive, and customers expect a recharge to show up right away. The app uses secure REST APIs to handle both in real time.",
     },
-    todos: import.meta.env?.DEV
-      ? [
-          "Add a screenshot.",
-          "Add a store or demo link if the app is public.",
-          "Problem: say what customers or the operator needed.",
-          "Challenge: describe one hard problem and how you solved it.",
-          "Result: say whether it is live and who uses it.",
-        ]
-      : [],
+    todos: [],
   },
 ];
+
+/** Large figures under the hero. The app count is Suraj's total, not only the projects above. The percentages come from the Katara case study. */
+export const stats = [
+  { value: "20+", label: "Mobile apps built" },
+  { value: "25%", label: "Rise in event participation, Katara app" },
+  { value: "15%", label: "Rise in user retention, Katara app" },
+];
+
+/** Each `id` has an icon in Services.tsx. */
+export const services = [
+  {
+    id: "mobile",
+    title: "Mobile apps",
+    text: "Cross-platform apps in React Native and Flutter, with 20+ on Google Play.",
+  },
+  {
+    id: "web",
+    title: "Web apps",
+    text: "React and TypeScript front ends, working with REST and GraphQL APIs.",
+  },
+  {
+    id: "backend",
+    title: "Backend and real time",
+    text: "Java and Spring Boot, Firebase, and live updates over MQTT.",
+  },
+] as const;
+
+export const aiService = {
+  title: "AI integration",
+  text: "I add AI to products people already use.",
+  points: [
+    "In-app chat assistants",
+    "MCP servers for existing APIs",
+    "Generative AI and RAG",
+  ],
+};
 
 export const skillGroups: SkillGroup[] = [
   {

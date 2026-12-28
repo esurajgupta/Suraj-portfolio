@@ -2,18 +2,16 @@ import { skillGroups } from "../data/portfolio";
 import Section from "./Section";
 
 const Skills = () => (
-  <Section id="skills" title="Skills">
-    <p className="-mt-4 mb-8 text-muted md:-mt-8">
-      Highlighted skills are the ones I work with most.
-    </p>
-    <div className="space-y-8 md:space-y-6">
+  <Section
+    id="skills"
+    title="Skills"
+    intro="Highlighted skills are the ones I work with most."
+  >
+    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {skillGroups.map((group) => (
-        <div
-          key={group.name}
-          className="grid gap-x-10 gap-y-3 md:grid-cols-[12rem_1fr]"
-        >
-          <h3 className="text-xl font-semibold">{group.name}</h3>
-          <ul className="flex flex-wrap gap-2.5">
+        <div key={group.name} className="panel lift p-6">
+          <h3 className="text-xl font-bold">{group.name}</h3>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
             {group.skills.map(({ name, core }) => (
               <li
                 key={name}

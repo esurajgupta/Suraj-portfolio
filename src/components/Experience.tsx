@@ -3,30 +3,26 @@ import Section from "./Section";
 import TodoNotes from "./TodoNotes";
 
 const Experience = () => (
-  <Section id="experience" title="Work Experience">
-    <ol>
+  <Section id="experience" title="Work experience">
+    <ol className="grid gap-5 xl:grid-cols-3">
       {jobs.map((job) => {
         const current = job.end === "Present";
         return (
           <li
             key={job.company}
-            className="group relative grid gap-x-10 pb-10 pl-8 last:pb-0 md:grid-cols-[10rem_1fr]"
+            className={`panel lift grid content-start gap-x-10 gap-y-3 p-6 md:p-8 md:max-xl:grid-cols-[12rem_1fr] ${
+              current ? "" : "[--panel-fill:linear-gradient(var(--color-ground),var(--color-ground))]"
+            }`}
           >
-            <span
-              aria-hidden
-              className="absolute top-3 bottom-[-0.75rem] left-[0.4375rem] w-0.5 bg-line group-last:hidden"
-            />
-            <span
-              aria-hidden
-              className={`absolute top-1.5 left-0 size-4 rounded-full border-2 ${
-                current ? "border-accent bg-accent" : "border-control bg-ground"
-              }`}
-            />
-            <p className="text-muted">
+            <p
+              className={
+                current ? "font-semibold text-accent-text" : "text-muted"
+              }
+            >
               {job.start} - {job.end}
             </p>
-            <div className="max-w-[42rem]">
-              <h3 className="text-2xl leading-tight font-semibold">
+            <div>
+              <h3 className="text-2xl leading-tight font-bold">
                 {job.title}
               </h3>
               <p className="mt-1 text-muted">

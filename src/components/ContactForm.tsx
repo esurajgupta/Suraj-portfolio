@@ -70,7 +70,7 @@ const ContactForm = () => {
       noValidate
       onSubmit={handleSubmit}
       aria-label="Contact form"
-      className="space-y-5"
+      className="panel grid gap-5 p-6 sm:grid-cols-2 md:p-8"
     >
       <input type="hidden" name="form-name" value={FORM_NAME} />
       {/* Spam trap: people never see this field, bots fill it in. */}
@@ -93,7 +93,7 @@ const ContactForm = () => {
           className: "field",
         };
         return (
-          <div key={name}>
+          <div key={name} className={type === "textarea" ? "sm:col-span-2" : ""}>
             <label htmlFor={props.id} className="mb-1.5 block font-medium">
               {label}
             </label>
@@ -111,25 +111,27 @@ const ContactForm = () => {
         );
       })}
 
-      <button
-        type="submit"
-        aria-disabled={status === "sending"}
-        className="btn btn-primary w-full aria-disabled:cursor-wait aria-disabled:opacity-70 sm:w-auto"
-      >
-        {status === "sending" ? "Sending..." : "Send message"}
-      </button>
+      <div className="sm:col-span-2">
+        <button
+          type="submit"
+          aria-disabled={status === "sending"}
+          className="btn btn-primary aria-disabled:cursor-wait aria-disabled:opacity-70 max-sm:w-full"
+        >
+          {status === "sending" ? "Sending..." : "Send message"}
+        </button>
 
-      <div role="status">
-        {status === "sent" && <p>Message sent. I'll reply by email.</p>}
-        {status === "failed" && (
-          <p className="text-danger">
-            Your message wasn't sent. Try again, or email me at{" "}
-            <a href={`mailto:${profile.email}`} className="underline">
-              {profile.email}
-            </a>
-            .
-          </p>
-        )}
+        <div role="status" className="not-empty:mt-5">
+          {status === "sent" && <p>Message sent. I'll reply by email.</p>}
+          {status === "failed" && (
+            <p className="text-danger">
+              Your message wasn't sent. Try again, or email me at{" "}
+              <a href={`mailto:${profile.email}`} className="underline">
+                {profile.email}
+              </a>
+              .
+            </p>
+          )}
+        </div>
       </div>
     </form>
   );

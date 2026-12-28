@@ -11,7 +11,7 @@ const ThemeToggle = () => {
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
       onClick={() => setTheme(next)}
-      className="flex size-12 items-center justify-center rounded-xl text-xl transition-colors hover:bg-raised md:order-last md:-mr-3 md:ml-4"
+      className="flex size-12 items-center justify-center rounded-xl text-xl transition-colors hover:bg-raised"
     >
       <Icon aria-hidden />
     </button>
