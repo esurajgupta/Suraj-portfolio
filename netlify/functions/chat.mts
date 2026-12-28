@@ -117,26 +117,32 @@ export default async (request: Request) => {
   // Each event is `data: {"text": "..."}`. The stream ends with
   // `data: [DONE]`, or `data: {"error": "..."}` if it breaks part-way.
   const encoder = new TextEncoder();
+  // The SDK also aborts its own controller when the AI connection fails, so
+  // `completion.controller.signal` can't tell us that the visitor left.
+  let visitorLeft = false;
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const send = (data: string) =>
         controller.enqueue(encoder.encode(`data: ${data}\n\n`));
       try {
         for await (const chunk of completion) {
-          const text = chunk.choices[0]?.delta?.content;
+          const choice = chunk.choices[0];
+          const text = choice?.delta?.content;
           if (text) send(JSON.stringify({ text }));
+          if (choice?.finish_reason === "length")
+            throw new Error("The answer reached MAX_OUTPUT_TOKENS");
         }
         send("[DONE]");
         controller.close();
       } catch (error) {
-        // The visitor left: there is nobody to tell.
-        if (completion.controller.signal.aborted) return;
+        if (visitorLeft) return;
         console.error(error);
         send(JSON.stringify({ error: "The answer was cut off." }));
         controller.close();
       }
     },
     cancel() {
+      visitorLeft = true;
       completion.controller.abort();
     },
   });

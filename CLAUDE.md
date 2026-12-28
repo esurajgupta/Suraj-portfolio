@@ -54,6 +54,8 @@ Nothing keeps these in sync. When one changes, check the others.
 - `netlify/functions/chat.mts`: `SYSTEM_PROMPT`, model and limits. It answers from `src/data/portfolio.ts`, so content updates reach it on the next deploy.
 - `chat` in `src/data/portfolio.ts`: panel title, note and starter questions.
 - `src/components/ChatWidget.tsx`, `ChatPanel.tsx` and `src/hooks/useChat.ts`: the bubble, the panel and the streaming.
+- The AI runs through Netlify AI Gateway, which sets the key itself and uses the Netlify account's credits. When credits run out, the chat shows an error with the email address; the rest of the page is unaffected.
+- With `npm run dev`, questions always fail because the function isn't running. That is expected. Test on a Netlify deploy preview.
 - The function loads `portfolio.ts` outside Vite, so don't import images there, and keep the `?.` in `import.meta.env?.DEV`.
 
 ## Contact form
