@@ -7,7 +7,23 @@
     <title>Suraj Kumar | Software Engineer - React Native & React</title>
     <meta name="description" content="Suraj Kumar is a software engineer in Bengaluru who builds and ships mobile and web apps with React Native, React and TypeScript, plus Java and Spring Boot." />
     <link rel="canonical" href="https://esuraj-dev.netlify.app/" />
-    <meta name="theme-color" content="#12142b" />
+    <!-- Match --color-ground in src/index.css. useTheme.ts updates them when the visitor picks a theme. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1030" />
+    <script>
+      // Sets the theme before the first paint, so the page never flashes the wrong one.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {
+          // Storage is blocked: use the system setting.
+        }
+        if (theme !== "light" && theme !== "dark")
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

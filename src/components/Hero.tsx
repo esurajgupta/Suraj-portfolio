@@ -34,7 +34,7 @@ const Hero = () => (
         <h1 className="stretch-in wide text-[clamp(2.5rem,12vw,5.75rem)] leading-none font-extrabold tracking-tight whitespace-nowrap">
           {profile.name}
         </h1>
-        <p className="mt-3 text-xl font-semibold text-balance text-accent md:text-2xl">
+        <p className="mt-3 text-xl font-semibold text-balance text-accent-text md:text-2xl">
           {profile.title}
         </p>
         <p className="mt-5 max-w-[38rem] text-xl leading-normal text-muted md:text-2xl md:leading-normal">

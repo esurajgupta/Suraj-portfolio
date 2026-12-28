@@ -12,24 +12,45 @@
 @theme {
   --font-sans: "Anek Latin", system-ui, sans-serif;
 
-  --color-ground: #12142b;
-  --color-surface: #1b1e3d;
-  --color-raised: #272b54;
-  --color-line: #343966;
-  --color-control: #7178b0;
-  --color-ink: #f3f3fb;
-  --color-muted: #b3b7d6;
-  /* The one accent colour. Change it here to re-theme the site. */
-  --color-accent: #ffc145;
-  --color-accent-strong: #ffd37a;
-  --color-danger: #ff9d94;
+  /* Light theme. The dark theme below overrides these same names. */
+  --color-ground: #f3f5ff;
+  --color-surface: #ffffff;
+  --color-raised: #e0e5ff;
+  --color-line: #ccd3f5;
+  --color-control: #6d77b3;
+  --color-ink: #0d1030;
+  --color-muted: #4a5285;
+  /* Accent: Luminous Blue. `accent` is for fills, `accent-text` for text and
+     focus rings, `on-accent` for text on top of a fill. */
+  --color-accent: #2b2fe3;
+  --color-accent-strong: #1e21b3;
+  --color-accent-text: #2b2fe3;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3261e;
+  /* Phone frame edge. Dark in both themes. */
+  --color-bezel: #0d1030;
 }
 
 @layer base {
+  /* `data-theme` is set in index.html before the first paint. */
+  [data-theme="dark"] {
+    --color-ground: #0d1030;
+    --color-surface: #161a45;
+    --color-raised: #222861;
+    --color-line: #2e3575;
+    --color-control: #7580c9;
+    --color-ink: #f1f3ff;
+    --color-muted: #b2bae6;
+    --color-accent: #474fff;
+    --color-accent-strong: #5a62ff;
+    --color-accent-text: #a6b1ff;
+    --color-danger: #ff9d94;
+    color-scheme: dark;
+  }
+
   html {
     scroll-padding-top: 5.5rem;
     background: var(--color-ground);
-    color-scheme: dark;
   }
 
   body {
@@ -45,7 +66,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-accent);
+    outline: 3px solid var(--color-accent-text);
     outline-offset: 3px;
   }
 
@@ -83,7 +104,7 @@
 
 @utility btn-primary {
   background: var(--color-accent);
-  color: var(--color-ground);
+  color: var(--color-on-accent);
 
   &:hover {
     background: var(--color-accent-strong);
@@ -99,7 +120,7 @@
 }
 
 @utility text-link {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: 600;
   text-underline-offset: 0.25em;
 

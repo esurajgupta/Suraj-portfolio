@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FaBars, FaXmark } from "react-icons/fa6";
 import { navLinks, profile } from "../data/portfolio";
+import ThemeToggle from "./ThemeToggle";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
@@ -21,11 +22,13 @@ const Header = () => {
     <header className="sticky top-0 z-40 border-b border-line bg-ground">
       <nav
         aria-label="Main"
-        className="shell flex min-h-16 flex-wrap items-center justify-between"
+        className="shell flex min-h-16 flex-wrap items-center"
       >
-        <a href="#main" className="wide py-2 text-xl font-bold">
+        <a href="#main" className="wide mr-auto py-2 text-xl font-bold">
           {profile.name}
         </a>
+
+        <ThemeToggle />
 
         <button
           ref={toggleRef}

@@ -32,7 +32,7 @@ const Projects = () => {
               </h3>
               <p className="mt-2">{project.summary}</p>
               <p className="mt-3 text-muted">My role: {project.role}</p>
-              <ul className="mt-3 mb-5 list-disc space-y-1 pl-5 marker:text-accent">
+              <ul className="mt-3 mb-5 list-disc space-y-1 pl-5 marker:text-accent-text">
                 {project.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}

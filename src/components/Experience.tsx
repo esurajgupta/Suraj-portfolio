@@ -34,7 +34,7 @@ const Experience = () => (
               </p>
               {job.summary && <p className="mt-3">{job.summary}</p>}
               {job.achievements.length > 0 && (
-                <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-accent">
+                <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-accent-text">
                   {job.achievements.map((item) => (
                     <li key={item}>{item}</li>
                   ))}

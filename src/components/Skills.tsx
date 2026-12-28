@@ -18,7 +18,7 @@ const Skills = () => (
               <li
                 key={name}
                 className={`rounded-lg px-3.5 py-1 ${
-                  core ? "bg-accent font-semibold text-ground" : "bg-raised"
+                  core ? "bg-accent font-semibold text-on-accent" : "bg-raised"
                 }`}
               >
                 {name}
