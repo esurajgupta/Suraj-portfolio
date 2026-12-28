@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" role="img" aria-label="The chat widget calls a Netlify Function, which calls the AI gateway">
+<style>text{font:16px ui-monospace,Menlo,Consolas,monospace;fill:#fff;text-anchor:middle}.d{stroke-dasharray:6 6;animation:f 1.6s linear infinite}@keyframes f{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.d{animation:none}}</style>
+<rect x="2" y="2" width="396" height="266" rx="14" fill="#0b2b3c" stroke="#2f7f83" stroke-width="3"/>
+<g fill="#071c28" stroke="#7fe0d2" stroke-width="2"><rect x="70" y="24" width="260" height="54" rx="10"/><rect x="70" y="108" width="260" height="54" rx="10"/><rect x="70" y="192" width="260" height="54" rx="10"/></g>
+<path class="d" d="M200 78V108M200 162V192" stroke="#ffc46b" stroke-width="3"/>
+<text x="200" y="57">React chat widget</text><text x="200" y="141">/api/chat function</text><text x="200" y="225">Netlify AI Gateway</text>
+</svg>
