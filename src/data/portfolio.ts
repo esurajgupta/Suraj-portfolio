@@ -4,6 +4,10 @@
  * `todos` list facts that are still missing. They show on the page in
  * `npm run dev` only and are stripped from the production build.
  *
+ * The chat assistant (netlify/functions/chat.mts) answers from this file too.
+ * It runs outside Vite, so don't import images here, and keep the `?.` in
+ * `import.meta.env?.DEV`.
+ *
  * The title, description and JSON-LD for search engines are in index.html;
  * keep them in step when you change your title or employer.
  */
@@ -39,7 +43,7 @@ export interface Project {
   role: string;
   bullets: [string, string, string];
   tech: string[];
-  /** Import the image at the top of this file, then set it here. Portrait, about 9:19. */
+  /** Put the image in public/ and set `src` to its path, such as "/fan4ever.webp". Portrait, about 9:19. */
   screenshot?: { src: string; alt: string };
   playStoreUrl?: string;
   githubUrl?: string;
@@ -82,6 +86,17 @@ export const navLinks: Link[] = [
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
+
+export const chat = {
+  title: "Ask about Suraj",
+  note: "AI answers, based on this page. They can be wrong.",
+  starters: [
+    "What did he build at Tecnotree?",
+    "Which apps has he published?",
+    "How has he used React Native?",
+    "Is he open to new roles?",
+  ],
+};
 
 export const jobs: Job[] = [
   {
@@ -166,7 +181,7 @@ export const projects: Project[] = [
       ],
       result: "Published on Google Play.",
     },
-    todos: import.meta.env.DEV
+    todos: import.meta.env?.DEV
       ? [
           "Add a screenshot.",
           "Confirm your role, the team size and which backend parts you built.",
@@ -213,7 +228,7 @@ export const projects: Project[] = [
       ],
       result: "Published on Google Play.",
     },
-    todos: import.meta.env.DEV
+    todos: import.meta.env?.DEV
       ? [
           "Add a screenshot.",
           "Confirm your role, the team size and which backend parts you built.",
@@ -255,7 +270,7 @@ export const projects: Project[] = [
         "Java and Spring Boot services with Kafka and Elasticsearch",
       ],
     },
-    todos: import.meta.env.DEV
+    todos: import.meta.env?.DEV
       ? [
           "Add a screenshot.",
           "Add a store or demo link if the app is public.",
@@ -291,7 +306,7 @@ export const projects: Project[] = [
       result:
         "Event participation rose 25%, and user retention rose 15% within three months of launch.",
     },
-    todos: import.meta.env.DEV
+    todos: import.meta.env?.DEV
       ? [
           "Add a screenshot.",
           "Add a store or demo link if the app is public.",
@@ -323,7 +338,7 @@ export const projects: Project[] = [
         "REST APIs for recharges and SIM management",
       ],
     },
-    todos: import.meta.env.DEV
+    todos: import.meta.env?.DEV
       ? [
           "Add a screenshot.",
           "Add a store or demo link if the app is public.",

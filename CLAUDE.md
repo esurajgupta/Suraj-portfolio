@@ -1,6 +1,6 @@
 # Suraj Kumar's portfolio
 
-One-page portfolio site: React 19, TypeScript, Vite, Tailwind CSS 4. There is no backend.
+One-page portfolio site: React 19, TypeScript, Vite, Tailwind CSS 4. The only backend is one Netlify Function, for the chat assistant.
 Live at https://esuraj-dev.netlify.app/ (Netlify).
 
 When the user wants to update the site, or asks what is out of date, use the `portfolio-update` skill.
@@ -43,11 +43,18 @@ Nothing keeps these in sync. When one changes, check the others.
 ## Rules
 
 - Never invent achievements, numbers, dates or roles. If a fact is missing, ask the user or leave a `todos` entry.
-- Keep `todos` behind `import.meta.env.DEV` so they stay out of production. Delete a todo once its fact is added.
+- Keep `todos` behind `import.meta.env?.DEV` so they stay out of production. Delete a todo once its fact is added.
 - The current job has `end: "Present"`, which highlights it in the timeline. Jobs are listed newest first.
 - `Experience.tsx` uses `job.company` as the React key. Two jobs at one company, such as a promotion, need a different key.
 - Each project has exactly three `bullets`. Its `id` is part of a shareable link (`#case-study-<id>`), so don't rename it.
 - Use the colour tokens in `src/index.css`, not hard-coded colours. Use `accent` for fills, `accent-text` for text and `on-accent` for text on a fill, and check changes in both themes. Keep labels, focus styles and alt text accessible.
+
+## Chat assistant
+
+- `netlify/functions/chat.mts`: `SYSTEM_PROMPT`, model and limits. It answers from `src/data/portfolio.ts`, so content updates reach it on the next deploy.
+- `chat` in `src/data/portfolio.ts`: panel title, note and starter questions.
+- `src/components/ChatWidget.tsx`, `ChatPanel.tsx` and `src/hooks/useChat.ts`: the bubble, the panel and the streaming.
+- The function loads `portfolio.ts` outside Vite, so don't import images there, and keep the `?.` in `import.meta.env?.DEV`.
 
 ## Contact form
 

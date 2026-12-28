@@ -1,3 +1,4 @@
+import ChatWidget from "./components/ChatWidget";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Experience from "./components/Experience";
@@ -25,6 +26,7 @@ const App = () => (
       <Contact />
     </main>
     <Footer />
+    <ChatWidget />
   </>
 );
 
