@@ -67,7 +67,7 @@ const CaseStudyDialog = ({ project, onClose }: CaseStudyDialogProps) => {
                 <section key={title}>
                   <h3 className="mb-1 text-xl font-semibold">{title}</h3>
                   {Array.isArray(content) ? (
-                    <ul className="list-disc space-y-1 pl-5 marker:text-accent">
+                    <ul className="list-disc space-y-1 pl-5 marker:text-accent-text">
                       {content.map((item) => (
                         <li key={item}>{item}</li>
                       ))}

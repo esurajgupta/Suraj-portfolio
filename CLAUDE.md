@@ -15,7 +15,8 @@ When the user wants to update the site, or asks what is out of date, use the `po
 - `src/data/portfolio.ts`: all page content (profile, jobs, projects, skills, education, nav links). Most updates only touch this file.
 - `index.html`: title, description, Open Graph and Twitter tags, JSON-LD, and the hidden Netlify form.
 - `src/components/`: one component per section. `src/App.tsx` sets the order.
-- `src/index.css`: colours (`@theme`) and shared utilities (`btn`, `field`, `shell`, `text-link`).
+- `src/index.css`: light colours (`@theme`), dark colours (`[data-theme="dark"]`) and shared utilities (`btn`, `field`, `shell`, `text-link`).
+- `src/hooks/useTheme.ts`: light/dark switching. A script in `index.html` sets the theme before the first paint; it follows the system setting until the visitor uses the toggle.
 - `public/`: CV, link-preview image, icons, font, sitemap.
 
 ## Facts stored in more than one place
@@ -35,6 +36,8 @@ Nothing keeps these in sync. When one changes, check the others.
 | City | `profile.location`; JSON-LD `address`; `index.html` description |
 | Photo | `src/assets/suraj-240.webp`, `-480`, `-720`; `public/og-image.jpg` |
 | Site URL | `index.html` canonical, `og:url`, image URLs, JSON-LD; `public/robots.txt`; `public/sitemap.xml` |
+| Page background | `--color-ground` (light and dark) in `src/index.css`; `theme-color` tags in `index.html`; `public/og-image.jpg` (dark) |
+| Accent colour | `--color-accent` and `--color-accent-text` in `src/index.css`; `public/favicon.svg`; `public/apple-touch-icon.png`; `public/og-image.jpg` |
 | Contact form fields | `src/components/ContactForm.tsx`; hidden form in `index.html` |
 
 ## Rules
@@ -44,7 +47,7 @@ Nothing keeps these in sync. When one changes, check the others.
 - The current job has `end: "Present"`, which highlights it in the timeline. Jobs are listed newest first.
 - `Experience.tsx` uses `job.company` as the React key. Two jobs at one company, such as a promotion, need a different key.
 - Each project has exactly three `bullets`. Its `id` is part of a shareable link (`#case-study-<id>`), so don't rename it.
-- Use the colour tokens in `src/index.css`, not hard-coded colours. Keep labels, focus styles and alt text accessible.
+- Use the colour tokens in `src/index.css`, not hard-coded colours. Use `accent` for fills, `accent-text` for text and `on-accent` for text on a fill, and check changes in both themes. Keep labels, focus styles and alt text accessible.
 
 ## Contact form
 

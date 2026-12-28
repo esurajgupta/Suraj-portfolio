@@ -2,7 +2,7 @@ import type { Project } from "../data/portfolio";
 
 /** Shows the app screenshot, or a splash screen with the app's name until there is one. */
 const PhoneFrame = ({ project }: { project: Project }) => (
-  <div className="aspect-[9/19] w-44 shrink-0 overflow-hidden rounded-[1.75rem] border-[5px] border-ground bg-surface outline-1 outline-control">
+  <div className="aspect-[9/19] w-44 shrink-0 overflow-hidden rounded-[1.75rem] border-[5px] border-bezel bg-surface outline-1 outline-control">
     {project.screenshot ? (
       <img
         src={project.screenshot.src}
