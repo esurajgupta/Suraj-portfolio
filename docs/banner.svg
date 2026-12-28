@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="Suraj's portfolio, built with React, TypeScript and Vite">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2b3c"/><stop offset="1" stop-color="#0f5e63"/></linearGradient></defs>
+<style>text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}</style>
+<rect width="1200" height="380" fill="url(#g)"/>
+<text x="70" y="180" font-size="68" font-weight="700" fill="#fff">Suraj's Portfolio</text>
+<text x="72" y="236" font-size="32" fill="#ffc46b">React + TypeScript + Vite</text>
+<rect x="690" y="60" width="430" height="262" rx="16" fill="#071c28" stroke="#7fe0d2" stroke-width="4"/>
+<path d="M690 100H1120" stroke="#7fe0d2" stroke-width="3"/>
+<g fill="#ffc46b"><circle cx="714" cy="80" r="7"/><circle cx="984" cy="158" r="34"/></g>
+<g fill="#7fe0d2"><circle cx="738" cy="80" r="7"/><rect x="718" y="176" width="100" height="24" rx="12"/><circle cx="1084" cy="286" r="22"/></g>
+<g fill="#2f7f83"><circle cx="762" cy="80" r="7"/><rect x="718" y="124" width="170" height="16" rx="8"/><rect x="718" y="150" width="130" height="14" rx="7"/><rect x="718" y="226" width="100" height="74" rx="8"/><rect x="832" y="226" width="100" height="74" rx="8"/><rect x="946" y="226" width="100" height="74" rx="8"/></g>
+<g fill="#071c28"><circle cx="1076" cy="286" r="3"/><circle cx="1084" cy="286" r="3"/><circle cx="1092" cy="286" r="3"/></g>
+</svg>
