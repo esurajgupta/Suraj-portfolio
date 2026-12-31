@@ -1,52 +1,55 @@
 @import "tailwindcss";
 
-/* Anek Latin (Ek Type), Basic Latin subset. Licence: /fonts/OFL.txt */
+/* Manrope, Latin subset. Licence: /fonts/OFL.txt */
 @font-face {
-  font-family: "Anek Latin";
-  src: url("/fonts/anek-latin.woff2") format("woff2");
-  font-weight: 100 800;
-  font-stretch: 75% 125%;
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 200 800;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Anek Latin", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
 
-  /* Light theme. The dark theme below overrides these same names. */
-  --color-ground: #f3f5ff;
-  /* Bottom of the night sky (NightSky.tsx), which starts at `ground`. Dark only. */
-  --color-sky: #f3f5ff;
+  /* Light theme. The dark theme below, which visitors see first, overrides these. */
+  --color-ground: #f5faf6;
   --color-surface: #ffffff;
-  --color-raised: #e0e5ff;
-  --color-line: #ccd3f5;
-  --color-control: #6d77b3;
-  --color-ink: #0d1030;
-  --color-muted: #4a5285;
-  /* Accent: Luminous Blue. `accent` is for fills, `accent-text` for text and
-     focus rings, `on-accent` for text on top of a fill. */
-  --color-accent: #2b2fe3;
-  --color-accent-strong: #1e21b3;
-  --color-accent-text: #2b2fe3;
+  --color-raised: #dfeee3;
+  --color-line: #cbded0;
+  --color-control: #5f7a68;
+  --color-ink: #07140c;
+  --color-muted: #47584d;
+  /* `accent` is for fills, `accent-text` for text and focus rings,
+     `on-accent` for text on top of a fill. */
+  --color-accent: #15803d;
+  --color-accent-strong: #116632;
+  --color-accent-text: #12703a;
   --color-on-accent: #ffffff;
+  /* Light beams behind the hero and contact sections (Beams.tsx). */
+  --color-glow: #8fd3a5;
+  /* The light on the border of a box filled with `accent`. */
+  --color-shine: #ffffff;
   --color-danger: #b3261e;
   /* Phone frame edge. Dark in both themes. */
-  --color-bezel: #0d1030;
+  --color-bezel: #07140c;
 }
 
 @layer base {
   /* `data-theme` is set in index.html before the first paint. */
   [data-theme="dark"] {
-    --color-ground: #0d1030;
-    --color-sky: #253460;
-    --color-surface: #161a45;
-    --color-raised: #222861;
-    --color-line: #454f9c;
-    --color-control: #7580c9;
-    --color-ink: #f1f3ff;
-    --color-muted: #b2bae6;
-    --color-accent: #474fff;
-    --color-accent-strong: #5a62ff;
-    --color-accent-text: #a6b1ff;
+    --color-ground: #020302;
+    --color-surface: #0a0f0c;
+    --color-raised: #1a251d;
+    --color-line: #1d2b21;
+    --color-control: #6b8574;
+    --color-ink: #f4f8f5;
+    --color-muted: #a6b4aa;
+    --color-accent: #3cb45a;
+    --color-accent-strong: #5acb76;
+    --color-accent-text: #4fc46d;
+    --color-on-accent: #03130a;
+    --color-glow: #1d6234;
+    --color-shine: #f4f8f5;
     --color-danger: #ff9d94;
     color-scheme: dark;
   }
@@ -54,12 +57,21 @@
   html {
     scroll-padding-top: 5.5rem;
     background: var(--color-ground);
+
+    /* Everything is sized in rem, so this scales the page up on big monitors. */
+    @media (width >= 112rem) {
+      font-size: 112.5%;
+    }
+
+    @media (width >= 150rem) {
+      font-size: 131.25%;
+    }
   }
 
   body {
     color: var(--color-ink);
-    font-size: 1.125rem;
-    line-height: 1.55;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
   h1,
@@ -78,19 +90,11 @@
   }
 }
 
-@utility wide {
-  font-stretch: 125%;
-}
-
 @utility shell {
   margin-inline: auto;
   width: 100%;
-  max-width: 72rem;
-  padding-inline: 1.25rem;
-
-  @media (width >= 48rem) {
-    padding-inline: 2.5rem;
-  }
+  max-width: 120rem;
+  padding-inline: clamp(1rem, 2.25vw, 2.75rem);
 }
 
 @utility btn {
@@ -99,7 +103,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   padding: 0.5rem 1.375rem;
   font-weight: 600;
   transition: background-color 150ms, border-color 150ms;
@@ -122,6 +126,81 @@
   }
 }
 
+/* Where the light on a box's border is. Registered so that it can be animated. */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Registered so that `lift` can fade it. */
+@property --panel-edge {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+/* A box with a light that travels around its border. With reduced motion, the
+   light rests at the top left. `panel-accent` changes the colours. */
+@utility panel {
+  --panel-fill: linear-gradient(
+    color-mix(in srgb, var(--color-glow) 22%, var(--color-surface)),
+    var(--color-surface) 70%
+  );
+  --panel-edge: var(--color-line);
+  --panel-light: var(--color-accent-strong);
+  border: 1.5px solid transparent;
+  border-radius: 0.75rem;
+  background:
+    var(--panel-fill) padding-box,
+    conic-gradient(
+        from var(--border-angle),
+        var(--panel-edge) 190deg,
+        var(--panel-light) 290deg 320deg,
+        var(--panel-edge) 340deg
+      )
+      border-box;
+}
+
+@utility panel-accent {
+  --panel-fill: linear-gradient(var(--color-accent), var(--color-accent));
+  --panel-edge: var(--color-accent);
+  --panel-light: var(--color-shine);
+}
+
+/* Hover effect for a `panel`. The movement is in the reduced-motion block below. */
+@utility lift {
+  transition:
+    translate 250ms ease-out,
+    box-shadow 250ms ease-out,
+    --panel-edge 250ms ease-out;
+
+  @media (hover: hover) {
+    &:hover {
+      --panel-edge: color-mix(
+        in srgb,
+        var(--panel-light) 55%,
+        var(--color-line)
+      );
+      box-shadow: 0 1.25rem 3rem -1.25rem
+        color-mix(in srgb, var(--color-accent) 60%, transparent);
+    }
+  }
+}
+
+@utility icon-circle {
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 1.25rem;
+}
+
 @utility text-link {
   color: var(--color-accent-text);
   font-weight: 600;
@@ -135,8 +214,8 @@
 @utility field {
   width: 100%;
   border: 1px solid var(--color-control);
-  border-radius: 0.625rem;
-  background: var(--color-surface);
+  border-radius: 0.5rem;
+  background: var(--color-ground);
   padding: 0.75rem 1rem;
 
   &[aria-invalid="true"] {
@@ -149,20 +228,74 @@
     scroll-behavior: smooth;
   }
 
-  /* The name stretches to full width once, on load. */
-  .stretch-in {
-    animation: stretch-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  .atom {
+    animation: spin 60s linear infinite;
+  }
+
+  .panel {
+    animation: travel 8s linear infinite;
+  }
+
+  /* Set by usePauseOffscreen.ts. */
+  .panel[data-offscreen] {
+    animation-play-state: paused;
+  }
+
+  /* Neighbouring boxes start at different points. */
+  .panel:where(:nth-child(3n + 2)) {
+    animation-delay: -3s;
+  }
+
+  .panel:where(:nth-child(3n)) {
+    animation-delay: -5.5s;
+  }
+
+  .lift .atom,
+  .lift .photo {
+    transition: scale 500ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .lift:hover {
+      translate: 0 -0.375rem;
+    }
+
+    .lift:hover .icon-circle {
+      animation: pop 450ms ease-out;
+    }
+
+    .lift:hover .atom {
+      scale: 1.2;
+    }
+
+    .lift:hover .photo {
+      scale: 1.04;
+    }
   }
 
   dialog[open],
   .chat-panel {
-    animation: rise 200ms ease-out;
+    animation:
+      rise 200ms ease-out,
+      travel 8s linear infinite;
   }
 }
 
-@keyframes stretch-in {
-  from {
-    font-stretch: 75%;
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes travel {
+  to {
+    --border-angle: 1turn;
+  }
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.18) rotate(-10deg);
   }
 }
 

@@ -4,23 +4,14 @@ export type Theme = "light" | "dark";
 
 const KEY = "theme";
 const root = document.documentElement;
-const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 const listeners = new Set<() => void>();
 
-const savedTheme = () => {
-  try {
-    return localStorage.getItem(KEY);
-  } catch {
-    return null;
-  }
-};
-
-/** Colours the mobile browser bar to match the page, not the system setting. */
+/** Colours the mobile browser bar to match the page. */
 const syncBrowserBar = () => {
   const { backgroundColor } = getComputedStyle(root);
   document
-    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-    .forEach((meta) => (meta.content = backgroundColor));
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", backgroundColor);
 };
 
 const apply = (theme: Theme) => {
@@ -31,11 +22,6 @@ const apply = (theme: Theme) => {
 
 // index.html has already set the theme by the time this runs.
 syncBrowserBar();
-
-// Follow the system setting until the visitor picks a theme.
-systemDark.addEventListener("change", ({ matches }) => {
-  if (!savedTheme()) apply(matches ? "dark" : "light");
-});
 
 const subscribe = (onChange: () => void) => {
   listeners.add(onChange);

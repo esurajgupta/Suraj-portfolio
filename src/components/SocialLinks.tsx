@@ -15,7 +15,7 @@ const SocialLinks = () => (
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="btn-secondary flex size-12 items-center justify-center rounded-xl text-xl transition-colors"
+          className="btn-secondary flex size-12 items-center justify-center rounded-lg text-xl transition-colors"
         >
           <Icon aria-hidden />
         </a>

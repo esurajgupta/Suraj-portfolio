@@ -1,17 +1,18 @@
+import { FaGraduationCap } from "react-icons/fa6";
 import { education } from "../data/portfolio";
 import Section from "./Section";
 
 const Education = () => (
   <Section id="education" title="Education">
-    <ul className="space-y-6">
+    <ul className="grid gap-5 md:grid-cols-2">
       {education.map((degree) => (
-        <li
-          key={degree.title}
-          className="grid gap-x-10 md:grid-cols-[12rem_1fr]"
-        >
-          <p className="text-muted">{degree.years}</p>
+        <li key={degree.title} className="panel lift flex gap-5 p-6 md:p-8">
+          <span className="icon-circle">
+            <FaGraduationCap aria-hidden />
+          </span>
           <div>
-            <h3 className="text-xl font-semibold">{degree.title}</h3>
+            <h3 className="text-xl leading-snug font-bold">{degree.title}</h3>
+            <p className="mt-1">{degree.years}</p>
             <p className="text-muted">
               {degree.school}, {degree.grade}
             </p>

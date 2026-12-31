@@ -39,13 +39,13 @@ const CaseStudyDialog = ({ project, onClose }: CaseStudyDialogProps) => {
       onClick={(event) =>
         event.target === event.currentTarget && event.currentTarget.close()
       }
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl bg-surface text-ink backdrop:bg-black/70"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl panel overflow-y-auto text-ink backdrop:bg-black/70"
     >
       <div className="p-6 md:p-10">
         <div className="flex items-start justify-between gap-4">
           <h2
             id="case-study-title"
-            className="wide text-3xl leading-tight font-bold"
+            className="text-3xl leading-tight font-bold"
           >
             {project.name}
           </h2>
